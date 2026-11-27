@@ -224,7 +224,7 @@ const MATCHES = [
   { id: 'B3', round: '3·4위전', bo: 5, a: () => lose('SF1'), b: () => lose('SF2'), from: ['4강 1경기 패자', '4강 2경기 패자'] }
 ];
 // 대진 포스터 (경기 카드 위에 표시, 누르면 크게)
-const POSTERS = { QF1: 'senkeon-qf1.jpg', QF3: 'senkeon-qf3.jpg' };
+const POSTERS = { QF1: 'senkeon-qf1.jpg', QF2: 'senkeon-qf2.jpg', QF3: 'senkeon-qf3.jpg', QF4: 'senkeon-qf4.jpg' };
 const M = new Map(MATCHES.map(m => [m.id, m]));
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
