@@ -136,6 +136,10 @@ h1.title{font:700 34px var(--num);letter-spacing:-.01em;margin-top:2px}
 .pbar .a{background:var(--A)}.pbar .b{background:var(--B);justify-content:flex-end}
 .pk{display:flex;gap:4px 10px;flex-wrap:wrap;margin-top:6px;font-size:11px;color:var(--mute)}
 .pk b{font:600 11.5px var(--num);color:var(--text2)}
+.pts{margin:0 12px 10px;background:#FFFBF2;border:1px dashed #F0D48A;border-radius:10px;padding:10px 12px}
+.pts .ph{font-size:12.5px;font-weight:700;margin-bottom:6px}
+.pts .pp{display:grid;grid-template-columns:20px 1fr;gap:4px;font-size:12.5px;line-height:1.55;color:var(--text2);padding:2px 0}
+.pts .pp b{color:var(--text)}
 .stage{margin-top:6px}
 .stage + .stage{margin-top:22px}
 .stage > h3{display:flex;align-items:baseline;gap:8px;font-size:15px;font-weight:700;margin-bottom:10px}
@@ -306,6 +310,33 @@ function predict(ta, tb, bo) {
   const s = bo === 3 ? p * p * (3 - 2 * p) : p ** 3 * (10 - 15 * p + 6 * p * p); // 시리즈 승률
   return { p, s };
 }
+// 관전 포인트 (11.27 기록실 데이터 기준)
+const POINTS = {
+  QF1: [
+    ['🤝', '낭만·제제는 같은 팀으로 뛴 기록이 <b>0판</b>. 완전 첫 호흡이에요. 비니·인도 같이 뛴 건 1판(1승)뿐.'],
+    ['🔥', '비니 최근 10경기 <b>9승 1패</b>. 지금 클랜에서 제일 뜨거운 손 중 하나.'],
+    ['🧬', '비니·인은 둘 다 테란, 낭만(테란)·제제(토스)는 종족이 갈려요. 한 종족으로 맞추는 생컨에서 <b>어느 종족으로 통일할지</b>가 첫 관전 포인트.'],
+    ['⚔️', '개인전 상성은 엇갈려요. 인은 낭만에게 <b>2승 5패</b>로 약하지만 제제에겐 8승 6패.']
+  ],
+  QF2: [
+    ['💀', '루빡 vs 스트 개인전 <b>3승 24패</b>... 이번엔 2:2라 혼자가 아닙니다.'],
+    ['🎯', '대신 머머리·루빡은 프렌드를 상대로 강해요. 루빡 <b>18승 6패</b>, 머머리 <b>9승 2패</b>. 프렌드 쪽을 무너뜨리면 길이 보인다.'],
+    ['🤝', '프렌드·스트는 같이 <b>11판(6승)</b>으로 8팀 중 제일 많이 맞춰본 조합. 2:2로 머머리·루빡을 이미 두 번 만나 <b>2전 2승</b>.'],
+    ['📉', '최근 10경기 스트 8승, 머머리·루빡은 각각 3승. 흐름은 프렌드·스트 쪽.']
+  ],
+  QF3: [
+    ['😱', '팡 vs 미니 개인전 <b>11승 1패</b>. 미니에게 팡은 거의 넘사벽.'],
+    ['🔥', '로키 현재 <b>4연승</b> 중. 연승을 4강까지 이어갈까요?'],
+    ['🤝', '팀 호흡은 반대예요. 미니·조이는 같이 <b>6판 4승</b>, 로키·팡은 <b>4판 1승</b>.'],
+    ['🚨', '생컨 맵 승률은 미니·조이 <b>62%</b> > 로키·팡 55%. ELO는 로키·팡, 생컨은 미니·조이 — <b>이변 후보 1순위</b>.']
+  ],
+  QF4: [
+    ['🔥', '동구 현재 <b>7연승</b>, 최근 10경기 9승. 8강 최고의 폼.'],
+    ['😈', '동구 vs 미스티 개인전 <b>12승 2패</b>. 미스티에겐 악몽 같은 상대.'],
+    ['🤝', '미스티·카스는 같은 팀으로 뛴 기록이 <b>0판</b>. 아주르·동구도 1판(1승)이라 양쪽 다 거의 첫 호흡.'],
+    ['🧬', '아주르·동구는 테란 둘, 미스티(토스)·카스(저그)는 종족이 달라요. 카스 Legend + 미스티 Silver, <b>누구 종족에 맞출지</b>가 관건.']
+  ]
+};
 const M = new Map(MATCHES.map(m => [m.id, m]));
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -373,6 +404,7 @@ function matchCard(m) {
     ${teamRow(ta, ready ? r.a : '-', w == null ? '' : w === ta ? 'w' : 'l', m.from && m.from[0])}
     ${teamRow(tb, ready ? r.b : '-', w == null ? '' : w === tb ? 'w' : 'l', m.from && m.from[1])}
     ${ready ? predBox(ta, tb, m.bo) : ''}
+    ${POINTS[m.id] && w == null ? `<div class="pts"><div class="ph">👀 관전 포인트</div>${POINTS[m.id].map(([e, t]) => `<div class="pp"><span>${e}</span><span>${t}</span></div>`).join('')}</div>` : ''}
     ${glist}`;
   const foot = [];
   if (row.link) foot.push(`<a href="${esc(row.link)}" target="_blank" rel="noopener">다시보기 →</a>`);
