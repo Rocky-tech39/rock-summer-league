@@ -58,6 +58,11 @@ a{color:var(--acc)}
 .colh{text-align:center;font-family:'Jua';font-size:18px;color:#fff;background:var(--acc);border-radius:12px;padding:8px;margin-bottom:2px}
 .colh small{font-family:'Noto Sans KR';font-size:11px;opacity:.85;margin-left:4px}
 .mc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(20,40,80,.06)}
+.poster{display:block;position:relative;background:#0b1020;cursor:zoom-in;border:0;padding:0;width:100%}
+.poster img{display:block;width:100%;height:auto}
+.poster span{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:800;border-radius:8px;padding:3px 8px}
+.lb{position:fixed;inset:0;background:rgba(5,10,25,.88);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px;cursor:zoom-out}
+.lb img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 .mc.live{border-color:#ff8a3d;box-shadow:0 0 0 2px rgba(255,138,61,.25)}
 .mh{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 12px;background:var(--card2);font-size:12px;color:var(--sub);font-weight:700;flex-wrap:wrap}
 .mh .st{font-size:11px;font-weight:900;border-radius:8px;padding:2px 7px;background:#e6ecf5;color:var(--sub)}
@@ -72,6 +77,18 @@ a{color:var(--acc)}
 .gl{display:flex;gap:4px;padding:6px 12px 8px;border-top:1px dashed var(--line);flex-wrap:wrap}
 .gl span{font-size:10.5px;font-weight:800;border-radius:7px;padding:2px 6px;background:#eef2f8;color:var(--mute)}
 .gl span.a{background:#dbe9fb;color:var(--acc)}.gl span.b{background:#fde4dc;color:#c2410c}
+.gs{display:flex;flex-direction:column;gap:3px;padding:6px 12px 8px;border-top:1px dashed var(--line)}
+.gr{display:grid;grid-template-columns:42px minmax(0,1fr) 16px minmax(0,1fr);gap:5px;align-items:center;font-size:11.5px}
+.gr .gk{font-size:10.5px;font-weight:800;border-radius:7px;padding:2px 6px;background:#eef2f8;color:var(--mute);white-space:nowrap;text-align:center}
+.gr .gk.a{background:#dbe9fb;color:var(--acc)}.gr .gk.b{background:#fde4dc;color:#c2410c}
+.gr .sd{display:flex;gap:4px;align-items:center;min-width:0;overflow:hidden;white-space:nowrap}
+.gr .sd.r{justify-content:flex-end}
+.gr .sd.won{font-weight:900}
+.gr .sd span.pn{color:var(--sub);white-space:nowrap}
+.gr .sd{gap:3px}
+.gr .vs{color:var(--mute);text-align:center;font-size:10px}
+.race.x{background:#cfd6e3}
+.rsel{font:inherit;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:3px 4px;min-height:32px;background:#fff;color:var(--text);max-width:92px}
 .mf{display:flex;gap:6px;align-items:center;padding:7px 12px;border-top:1px solid var(--line);font-size:12px;flex-wrap:wrap}
 .mf a{font-weight:800;text-decoration:none}
 .champ{background:linear-gradient(135deg,#fff3c4,#ffe08a);border:1px solid #f0c84a;border-radius:16px;padding:14px;text-align:center}
@@ -115,7 +132,8 @@ a{color:var(--acc)}
 .pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;padding:3px 10px;border-radius:20px;background:#ffe6d6;color:#c2410c}
 .ed{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-top:1px dashed #f3b3a3;background:#fffaf7}
 .ed .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--sub)}
-.ed .gb{display:flex;gap:4px;flex-wrap:wrap}
+.ed .gb{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.ed .gb .ln{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 .ed .gb button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 8px;font-size:11.5px;font-weight:800;color:var(--sub);min-height:32px}
 .ed .gb button.a{background:#dbe9fb;border-color:#9cc0ee;color:var(--acc)}.ed .gb button.b{background:#fde4dc;border-color:#f3b3a3;color:#c2410c}
 .ed .fld{min-height:34px;font-size:13px;padding:5px 8px}
@@ -170,7 +188,7 @@ a{color:var(--acc)}
       <ul class="rl">
         <li><b>은장 픽 선정</b>: 프렌드 · 미스티 · 미니 룰렛 (로키는 4순위 고정)<div class="caps ag"><span>Friend</span><span>MiSTY</span><span>Miny</span><span>Rocky (4순위)</span></div></li>
         <li><b>금장 픽 선정</b>: 비니 · 낭만 · 머머리 · 아주르 룰렛<div class="caps au"><span>Veeny</span><span>Nangman</span><span>meomeory</span><span>Azure</span></div></li>
-        <li><b>종족은 매 경기 바꿔도 돼요</b> (자유)</li>
+        <li><b>종족은 매 경기 바꿔도 돼요</b> (자유) — 대진표에 경기별로 누가 어떤 종족을 썼는지 기록돼요</li>
       </ul>
     </div>
   </div>
@@ -205,6 +223,8 @@ const MATCHES = [
   { id: 'F', round: '결승', bo: 5, a: () => win('SF1'), b: () => win('SF2'), from: ['4강 1경기 승자', '4강 2경기 승자'] },
   { id: 'B3', round: '3·4위전', bo: 5, a: () => lose('SF1'), b: () => lose('SF2'), from: ['4강 1경기 패자', '4강 2경기 패자'] }
 ];
+// 대진 포스터 (경기 카드 위에 표시, 누르면 크게)
+const POSTERS = { QF1: 'senkeon-qf1.jpg' };
 const M = new Map(MATCHES.map(m => [m.id, m]));
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -212,6 +232,10 @@ const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v == nu
 let rows = new Map(), me = ls.get('senkeon.me', '') || ls.get('rival.me', ''), editing = new Set(), loadErr = false;
 const isAdmin = () => ADMINS.includes(me);
 
+const RACES = ['P', 'T', 'Z', 'R'];
+// 경기별 종족: "TTPZ,TPPZ" (게임마다 위팀1·위팀2·아래팀1·아래팀2, 미입력은 -)
+const racesOf = id => ((rows.get(id) || {}).races || '').split(',').map(x => (x + '----').slice(0, 4));
+const rBadge = c => RACES.includes(c) ? `<span class="race ${c}">${c}</span>` : '<span class="race x">·</span>';
 const res = id => { const g = (rows.get(id) || {}).games || ''; const a = [...g].filter(x => x === '1').length, b = g.length - a; return { g, a, b }; };
 function win(id) { const m = M.get(id), ta = m.a(), tb = m.b(), r = res(id), need = Math.ceil(m.bo / 2); if (ta == null || tb == null) return null; return r.a >= need ? ta : r.b >= need ? tb : null; }
 function lose(id) { const w = win(id), m = M.get(id); return w == null ? null : (w === m.a() ? m.b() : m.a()); }
@@ -249,23 +273,29 @@ function matchCard(m) {
   const stTxt = w != null ? '종료' : r.g.length ? '진행 중' : (ta == null || tb == null) ? '대기' : '예정';
   const no = m.id.startsWith('QF') ? ` ${m.id.slice(2)}경기` : m.id.startsWith('SF') ? ` ${m.id.slice(2)}경기` : '';
   const ready = ta != null && tb != null;
-  const glist = GAMES.slice(0, m.bo).map(([n, k], i) => { const x = r.g[i]; return `<span class="${x === '1' ? 'a' : x === '2' ? 'b' : ''}" title="${esc(k)}">${i + 1} ${esc(k.replace(' 생산', ''))}</span>`; }).join('');
-  let html = `<div class="mc ${state}"><div class="mh"><span>${esc(m.round)}${no} · ${m.bo}판 ${Math.ceil(m.bo / 2)}선승</span><span>🕘 ${esc(fmtSched(row.sched))}</span><span class="st ${state}">${stTxt}</span></div>
+  const rc = racesOf(m.id);
+  const shown = GAMES.slice(0, m.bo).map((g, i) => i).filter(i => r.g[i] || /[PTZR]/.test(rc[i] || ''));
+  const chip = i => { const x = r.g[i], k = GAMES[i][1]; return `<span class="gk ${x === '1' ? 'a' : x === '2' ? 'b' : ''}" title="${i + 1}경기 ${esc(k)}">${i + 1}·${k.startsWith('고') ? '고' : '저'}</span>`; };
+  const side = (t, rr, cls, won) => `<span class="sd ${cls} ${won ? 'won' : ''}">${t == null ? '' : TEAMS[t].map((p, j) => cls === 'r' ? `<span class="pn">${esc(PLAYERS[p][0])}</span>${rBadge(rr[j])}` : `${rBadge(rr[j])}<span class="pn">${esc(PLAYERS[p][0])}</span>`).join(' ')}</span>`;
+  const glist = shown.length
+    ? `<div class="gs">${shown.map(i => { const rr = rc[i] || '----'; return `<div class="gr">${chip(i)}${side(ta, rr.slice(0, 2), '', r.g[i] === '1')}<span class="vs">vs</span>${side(tb, rr.slice(2, 4), 'r', r.g[i] === '2')}</div>`; }).join('')}</div>${shown.length < m.bo ? `<div class="gl">${GAMES.slice(0, m.bo).map((g, i) => i).filter(i => !shown.includes(i)).map(i => `<span>${i + 1} ${esc(GAMES[i][1].replace(' 생산', ''))}</span>`).join('')}</div>` : ''}`
+    : `<div class="gl">${GAMES.slice(0, m.bo).map((g, i) => `<span>${i + 1} ${esc(g[1].replace(' 생산', ''))}</span>`).join('')}</div>`;
+  let html = `<div class="mc ${state}">${POSTERS[m.id] ? `<button class="poster" data-poster="${esc(POSTERS[m.id])}" aria-label="포스터 크게 보기"><img src="${esc(POSTERS[m.id])}" alt="${esc(m.round)}${no} 포스터" loading="lazy"><span>🔍 포스터</span></button>` : ''}<div class="mh"><span>${esc(m.round)}${no} · ${m.bo}판 ${Math.ceil(m.bo / 2)}선승</span><span>🕘 ${esc(fmtSched(row.sched))}</span><span class="st ${state}">${stTxt}</span></div>
     ${teamRow(ta, ready ? r.a : '-', w == null ? '' : w === ta ? 'w' : 'l', m.from && m.from[0])}
     ${teamRow(tb, ready ? r.b : '-', w == null ? '' : w === tb ? 'w' : 'l', m.from && m.from[1])}
-    <div class="gl">${glist}</div>`;
+    ${glist}`;
   const foot = [];
   if (row.link) foot.push(`<a href="${esc(row.link)}" target="_blank" rel="noopener">▶ 다시보기</a>`);
-  if (row.updated_by && (row.games || row.sched || row.link)) foot.push(`<span style="color:var(--mute)">입력 ${esc(row.updated_by)}</span>`);
+  if (row.updated_by && (row.games || row.sched || row.link || row.races)) foot.push(`<span style="color:var(--mute)">입력 ${esc(row.updated_by)}</span>`);
   if (isAdmin()) foot.push(`<button class="editbtn" data-edit="${m.id}">${editing.has(m.id) ? '닫기' : '✏️ 수정'}</button>`);
   if (foot.length) html += `<div class="mf">${foot.join('')}</div>`;
   if (isAdmin() && editing.has(m.id)) {
     const nm = t => t == null ? '?' : TEAMS[t].map(p => PLAYERS[p][0]).join('·');
     html += `<div class="ed" data-ed="${m.id}">
       <div class="row">일정 <input type="datetime-local" class="fld" data-f="sched" value="${esc(/T/.test(row.sched || '') ? row.sched : row.sched ? row.sched + 'T21:00' : '')}"><button class="btn ghost" data-clr="sched">미정으로</button></div>
-      <div class="row" style="align-items:flex-start">경기별 승리 <div style="display:flex;flex-direction:column;gap:4px">${GAMES.slice(0, m.bo).map(([n, k], i) => `<div class="gb" data-gi="${i}"><span style="min-width:110px;font-weight:800">${n} ${k}</span><button data-w="1" class="${r.g[i] === '1' ? 'a' : ''}" ${ready ? '' : 'disabled'}>${esc(nm(ta))}</button><button data-w="2" class="${r.g[i] === '2' ? 'b' : ''}" ${ready ? '' : 'disabled'}>${esc(nm(tb))}</button><button data-w="0">—</button></div>`).join('')}</div></div>
+      <div class="row" style="flex-direction:column;align-items:stretch">경기별 종족 · 승리 <div style="display:flex;flex-direction:column;gap:6px">${GAMES.slice(0, m.bo).map(([n, k], i) => { const rr = rc[i] || '----'; const rs = (t, j0) => t == null ? '' : TEAMS[t].map((p, j) => `<select class="rsel" data-r="${j0 + j}" ${ready ? '' : 'disabled'} title="${esc(p)} 종족">${['-', ...RACES].map(c => `<option value="${c}" ${rr[j0 + j] === c ? 'selected' : ''}>${esc(PLAYERS[p][0])} ${c === '-' ? '종족' : c}</option>`).join('')}</select>`).join(''); return `<div class="gb" data-gi="${i}"><div class="ln"><b>${n}</b><span>${k}</span><button data-w="0" title="이 경기부터 결과 지우기" style="margin-left:auto">결과 지우기</button></div><div class="ln">${rs(ta, 0)}<button data-w="1" class="${r.g[i] === '1' ? 'a' : ''}" ${ready ? '' : 'disabled'}>${esc(nm(ta))} 승</button></div><div class="ln">${rs(tb, 2)}<button data-w="2" class="${r.g[i] === '2' ? 'b' : ''}" ${ready ? '' : 'disabled'}>${esc(nm(tb))} 승</button></div></div>`; }).join('')}</div></div>
       <div class="row">다시보기 링크 <input class="fld" data-f="link" style="flex:1;min-width:180px" placeholder="https://..." value="${esc(row.link || '')}"></div>
-      <div class="row"><button class="btn" data-save="${m.id}">저장</button><span>경기 순서대로 눌러 주세요. 승부가 나면 다음 라운드에 자동으로 올라가요.</span></div>
+      <div class="row"><button class="btn" data-save="${m.id}">저장</button><span>경기마다 4명 종족을 고르고 이긴 팀을 눌러 주세요(경기 순서대로). 승부가 나면 다음 라운드에 자동으로 올라가요.</span></div>
     </div>`;
   }
   return html + '</div>';
@@ -276,12 +306,13 @@ function render() {
   const champ = win('F');
   document.getElementById('bracket').innerHTML = cols.map(([h, s, ids], ci) => `<div class="col"><div class="colh">${h}<small>${s}</small></div><div class="cb">${ci === 2 && champ != null ? `<div class="champ"><div class="c1">CHAMPION</div><div class="c2">🏆 ${esc(teamName(champ))}</div><div class="c3">${esc(teamIds(champ))} · 상금 70,000원</div></div>` : ''}${ids.map(id => matchCard(M.get(id))).join('')}</div></div>`).join('');
   const last = [...rows.values()].map(x => x.updated_at).filter(Boolean).sort().pop();
-  document.getElementById('asof').textContent = loadErr ? '결과를 불러오지 못했어요 — 새로고침해 주세요' : last && [...rows.values()].some(x => x.games || x.sched) ? `마지막 업데이트 ${new Date(last).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}` : '30초마다 자동 갱신';
+  document.getElementById('asof').textContent = loadErr ? '결과를 불러오지 못했어요 — 새로고침해 주세요' : last && [...rows.values()].some(x => x.games || x.sched || x.races) ? `마지막 업데이트 ${new Date(last).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}` : '30초마다 자동 갱신';
   document.getElementById('admTag').innerHTML = isAdmin() ? '<span class="pill">운영진 — 경기 카드의 ✏️ 수정으로 일정·결과 입력</span>' : '<span style="font-size:12px">운영진은 아이디를 고르면 일정·결과를 입력할 수 있어요</span>';
   bind();
 }
 
 function bind() {
+  document.querySelectorAll('[data-poster]').forEach(b => b.onclick = () => { const d = document.createElement('div'); d.className = 'lb'; d.innerHTML = `<img src="${esc(b.dataset.poster)}" alt="포스터">`; d.onclick = () => d.remove(); document.body.appendChild(d); });
   document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => { const id = b.dataset.edit; editing.has(id) ? editing.delete(id) : editing.add(id); render(); });
   document.querySelectorAll('.ed').forEach(ed => {
     const id = ed.dataset.ed, m = M.get(id);
@@ -302,7 +333,9 @@ function bind() {
       // 다음 라운드가 이미 진행됐는데 승자가 바뀌면 경고
       const before = win(id);
       try {
-        await save(id, { games: g.join(''), sched: ed.querySelector('[data-f="sched"]').value || '', link });
+        const rc = [...ed.querySelectorAll('.gb')].map(r2 => [0, 1, 2, 3].map(j => (r2.querySelector(`[data-r="${j}"]`) || {}).value || '-').join(''));
+        while (rc.length && rc[rc.length - 1] === '----') rc.pop();
+        await save(id, { games: g.join(''), races: rc.join(','), sched: ed.querySelector('[data-f="sched"]').value || '', link });
         const after = win(id);
         if (before != null && after !== before) toast('승자가 바뀌었어요 — 다음 라운드 결과도 확인해 주세요'); else toast('저장했어요');
         editing.delete(id); render();
