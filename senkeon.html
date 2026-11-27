@@ -6,7 +6,7 @@
 <title>Rock 생컨 리그</title>
 <meta name="description" content="락클랜 2:2 생산·컨트롤 토너먼트 — 대진표, 일정, 상금">
 <meta property="og:title" content="Rock 생컨 리그">
-<meta property="og:description" content="2인 1팀 8강 토너먼트 · 총상금 98,000원 (Pang님 후원 50,000원 포함)">
+<meta property="og:description" content="2인 1팀 8강 토너먼트 · 총상금 98,000원 (Pang님 후원 50,000원 포함) + 우승팀 스타벅스 1만원권 2장 (Skidashi님 후원)">
 <link rel="icon" type="image/png" href="https://rocky-tech39.github.io/rockclan-v2/logo.png">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Oxanium:wght@500;600;700&display=swap');
@@ -220,7 +220,7 @@ h1.title{font:700 34px var(--num);letter-spacing:-.01em;margin-top:2px}
 
   <div class="grid4">
     <div class="tile"><span class="k">총상금</span><span class="v">98,000원</span><span class="s">참가비 48,000 + 후원 50,000</span></div>
-    <div class="tile"><span class="k">후원</span><span class="v">Pang 50,000원</span><span class="s">팡님 덕분에 상금 두 배 🙏</span></div>
+    <div class="tile"><span class="k">후원</span><span class="v">Pang · Skidashi</span><span class="s">현금 50,000원 + 스벅 1만원권 2장 🙏</span></div>
     <div class="tile"><span class="k">참가</span><span class="v">8팀 · 16명</span><span class="s">2인 1팀 · 종족 자유</span></div>
     <div class="tile"><span class="k">방식</span><span class="v">Bo3 → Bo5</span><span class="s">8강·4강 3판 2선승 · 결승 5판 3선승</span></div>
   </div>
@@ -234,15 +234,16 @@ h1.title{font:700 34px var(--num);letter-spacing:-.01em;margin-top:2px}
     </section>
 
     <section class="card">
-      <h2>💰 상금 <small>참가비 + 후원금 전액 상금으로</small></h2>
+      <h2>💰 상금 <small>참가비 + 후원금 전액 상금으로 · 우승팀은 스벅 기프티콘까지</small></h2>
       <div class="prize">
         <div class="pool">
           <div class="total">98,000<small>원</small></div>
           <div class="calc">참가비 <b>3,000원 × 16명 = 48,000원</b> + 후원 <b>50,000원</b></div>
           <div class="sponsor"><span class="ic">💝</span><div><b>후원: Pang님 50,000원</b><p>팡님 덕분에 상금이 두 배가 됐어요. 감사합니다!</p></div></div>
+          <div class="sponsor"><span class="ic">☕</span><div><b>후원: Skidashi님 스타벅스 1만원권 2장</b><p>우승팀 두 명에게 한 장씩! 스끼다시님 감사합니다!</p></div></div>
         </div>
         <div class="ranks">
-          <div class="rk r1"><span class="m">🥇</span><div class="t">우승<small>1인 35,000원</small></div><span class="v">70,000원</span></div>
+          <div class="rk r1"><span class="m">🥇</span><div class="t">우승<small>1인 35,000원 + ☕ 스벅 1만원권</small></div><span class="v">70,000원<small style="display:block;font:600 11px 'IBM Plex Sans KR';color:var(--warn);text-align:right">+ 스벅 2장</small></span></div>
           <div class="rk"><span class="m">🥈</span><div class="t">준우승<small>1인 10,000원</small></div><span class="v">20,000원</span></div>
           <div class="rk"><span class="m">🥉</span><div class="t">3위<small>1인 4,000원 (참가비 회수 + 1,000원)</small></div><span class="v">8,000원</span></div>
         </div>
@@ -431,7 +432,7 @@ function render() {
       <div class="grp"><div class="gh"><b>A 블록</b> 승자끼리 → 4강 1경기</div>${pair(['QF1', 'QF2'])}</div>
       <div class="grp"><div class="gh"><b>B 블록</b> 승자끼리 → 4강 2경기</div>${pair(['QF3', 'QF4'])}</div></div>
     <div class="stage"><h3>4강 <small>3판 2선승</small></h3>${pair(['SF1', 'SF2'])}</div>
-    <div class="stage"><h3>결승 · 3/4위전 <small>5판 3선승</small></h3>${champ != null ? `<div class="champ" style="margin-bottom:12px"><div class="c1">CHAMPION</div><div class="c2">🏆 ${esc(teamName(champ))}</div><div class="c3">${esc(teamIds(champ))} · 상금 70,000원</div></div>` : ''}${pair(['F', 'B3'])}</div>`;
+    <div class="stage"><h3>결승 · 3/4위전 <small>5판 3선승</small></h3>${champ != null ? `<div class="champ" style="margin-bottom:12px"><div class="c1">CHAMPION</div><div class="c2">🏆 ${esc(teamName(champ))}</div><div class="c3">${esc(teamIds(champ))} · 상금 70,000원 + ☕ 스벅 1만원권 2장</div></div>` : ''}${pair(['F', 'B3'])}</div>`;
   const last = [...rows.values()].map(x => x.updated_at).filter(Boolean).sort().pop();
   document.getElementById('asof').textContent = loadErr ? '결과를 불러오지 못했어요 — 새로고침해 주세요' : last && [...rows.values()].some(x => x.games || x.sched || x.races) ? `마지막 업데이트 ${new Date(last).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}` : '30초마다 자동 갱신';
   document.getElementById('admTag').innerHTML = isAdmin() ? '<span class="pill">운영진 — 경기 카드의 ‘수정’으로 일정·결과 입력</span>' : '<span style="font-size:12px">운영진은 아이디를 고르면 일정·결과를 입력할 수 있어요</span>';
