@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rock 생컨 리그</title>
+<meta name="description" content="락클랜 2:2 생산·컨트롤 토너먼트 — 대진표, 일정, 상금">
+<meta property="og:title" content="Rock 생컨 리그">
+<meta property="og:description" content="2인 1팀 8강 토너먼트 · 총상금 98,000원 (Pang님 후원 50,000원 포함)">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+:root{
+  --bg:#eef3f9; --card:#fff; --card2:#f3f7fc; --line:#d5e0ee; --text:#14223f; --sub:#52627f; --mute:#8592ab;
+  --acc:#0f5aa6; --acc2:#1d7fd6; --win:#0e9d4d; --gold:#f5a623; --hi:#7a3fd0; --lo:#0b8a6b; --warn:#d9481c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--acc)}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 40px}
+.hero{text-align:center;padding:26px 16px 22px;border-radius:24px;background:linear-gradient(135deg,#0f5aa6 0%,#1d7fd6 55%,#2fb38a 100%);color:#fff;box-shadow:0 10px 30px rgba(15,90,166,.25);position:relative;overflow:hidden}
+.hero:after{content:'';position:absolute;inset:auto -40px -60px auto;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero .eyebrow{font-size:12px;font-weight:900;letter-spacing:5px;opacity:.85}
+.hero h1{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:54px;line-height:1.15;margin-top:6px;text-shadow:0 4px 16px rgba(0,0,0,.2)}
+.hero .tag{margin-top:8px;font-size:15px;font-weight:700;opacity:.95}
+.hero .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.hero .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:5px 12px;font-size:13px;font-weight:700}
+@media(max-width:560px){.hero h1{font-size:40px}}
+
+.sec{font-family:'Jua',sans-serif;font-weight:400;font-size:23px;margin:26px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sec small{font-family:'Noto Sans KR';font-size:12px;color:var(--mute);font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 1px 3px rgba(20,40,80,.05)}
+
+/* 상금 */
+.prize{display:grid;grid-template-columns:1.1fr 1fr;gap:12px}
+@media(max-width:760px){.prize{grid-template-columns:1fr}}
+.pool{display:flex;flex-direction:column;gap:10px}
+.pool .total{font-family:'Black Han Sans';font-size:44px;line-height:1;color:var(--acc)}
+.pool .total small{font-family:'Noto Sans KR';font-size:14px;color:var(--sub);font-weight:700;margin-left:6px}
+.calc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--sub);font-weight:700}
+.calc b{color:var(--text)}
+.sponsor{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#fff7e6,#ffeef2);border:1px solid #f6cf8a;border-radius:16px;padding:12px 14px}
+.sponsor .ic{font-size:30px}
+.sponsor b{font-size:16px}
+.sponsor p{font-size:13px;color:#7a5a1d;margin-top:2px;line-height:1.5}
+.ranks{display:flex;flex-direction:column;gap:8px}
+.rk{display:grid;grid-template-columns:42px 1fr auto;gap:10px;align-items:center;background:var(--card2);border-radius:14px;padding:10px 12px}
+.rk .m{font-size:26px;text-align:center}
+.rk .t{font-weight:900;font-size:15px}
+.rk .t small{display:block;font-size:12px;color:var(--sub);font-weight:500;margin-top:2px}
+.rk .v{font-family:'Black Han Sans';font-size:24px;color:var(--text);white-space:nowrap}
+.rk.r1{background:linear-gradient(90deg,#fff5d6,#fffbea);border:1px solid #f2d27a}
+
+/* 대진표 */
+.bracket{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.col{display:grid;grid-template-rows:auto 1fr;gap:10px}
+.cb{display:flex;flex-direction:column;justify-content:space-around;gap:14px}
+.colh{text-align:center;font-family:'Jua';font-size:18px;color:#fff;background:var(--acc);border-radius:12px;padding:8px;margin-bottom:2px}
+.colh small{font-family:'Noto Sans KR';font-size:11px;opacity:.85;margin-left:4px}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(20,40,80,.06)}
+.mc.live{border-color:#ff8a3d;box-shadow:0 0 0 2px rgba(255,138,61,.25)}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 12px;background:var(--card2);font-size:12px;color:var(--sub);font-weight:700;flex-wrap:wrap}
+.mh .st{font-size:11px;font-weight:900;border-radius:8px;padding:2px 7px;background:#e6ecf5;color:var(--sub)}
+.mh .st.live{background:#ffe6d6;color:#c2410c}.mh .st.done{background:#dcf5e7;color:var(--win)}
+.tm{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 12px;border-top:1px solid var(--line)}
+.tm .nm{font-weight:900;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm .ids{font-size:11.5px;color:var(--mute);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm .sc{font-family:'Black Han Sans';font-size:26px;min-width:34px;text-align:center;color:#b9c3d6}
+.tm.w{background:#effaf3}.tm.w .sc{color:var(--win)}.tm.w .nm:after{content:' 🏆';font-size:13px}
+.tm.l .nm,.tm.l .ids{opacity:.5}
+.tm.tbd .nm{color:var(--mute);font-weight:500;font-size:14px}
+.gl{display:flex;gap:4px;padding:6px 12px 8px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.gl span{font-size:10.5px;font-weight:800;border-radius:7px;padding:2px 6px;background:#eef2f8;color:var(--mute)}
+.gl span.a{background:#dbe9fb;color:var(--acc)}.gl span.b{background:#fde4dc;color:#c2410c}
+.mf{display:flex;gap:6px;align-items:center;padding:7px 12px;border-top:1px solid var(--line);font-size:12px;flex-wrap:wrap}
+.mf a{font-weight:800;text-decoration:none}
+.champ{background:linear-gradient(135deg,#fff3c4,#ffe08a);border:1px solid #f0c84a;border-radius:16px;padding:14px;text-align:center}
+.champ .c1{font-size:12px;font-weight:900;letter-spacing:3px;color:#8a5a00}
+.champ .c2{font-family:'Black Han Sans';font-size:28px;margin-top:4px}
+.champ .c3{font-size:12px;color:#8a5a00;margin-top:2px}
+@media(max-width:860px){.bracket{grid-template-columns:1fr}.cb{gap:10px}}
+
+/* 규칙 */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.rules{grid-template-columns:1fr}}
+.rules h3{font-family:'Jua';font-weight:400;font-size:18px;margin-bottom:8px}
+.gseq{display:flex;flex-direction:column;gap:6px}
+.gseq div{display:grid;grid-template-columns:58px 1fr auto;gap:8px;align-items:center;background:var(--card2);border-radius:12px;padding:8px 10px;font-size:14px;font-weight:700}
+.gseq .n{font-family:'Jua';color:var(--sub)}
+.gseq .k{font-size:11px;font-weight:900;border-radius:8px;padding:2px 8px;color:#fff}
+.k.hi{background:var(--hi)}.k.lo{background:var(--lo)}
+.gseq .bo{font-size:11px;color:var(--mute);font-weight:700}
+.rl{list-style:none;display:flex;flex-direction:column;gap:8px}
+.rl li{font-size:14px;line-height:1.6;padding-left:22px;position:relative}
+.rl li:before{content:'▸';position:absolute;left:4px;color:var(--acc)}
+.rl b{color:var(--text)}
+.caps{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.caps span{font-size:12px;font-weight:800;border-radius:10px;padding:3px 9px}
+.caps.au span{background:#fff3c4;color:#8a5a00}.caps.ag span{background:#eceff4;color:#4b5563}
+
+/* 팀 */
+.teams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:860px){.teams{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.team{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.team .tn{font-family:'Jua';font-size:17px}
+.team .pl{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.team .pl a{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:700;text-decoration:none;color:var(--text)}
+.race{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;font-size:10px;font-weight:900;color:#fff}
+.race.P{background:#d4a017}.race.T{background:#2f6fe0}.race.Z{background:#8b3fd0}.race.R{background:#6b7280}
+.tier{font-size:10px;font-weight:900;padding:1px 6px;border-radius:6px;color:#fff;margin-left:auto}
+
+/* 운영진 */
+.adminbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--sub);margin-top:8px}
+.fld{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);min-height:38px;max-width:100%}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;padding:3px 10px;border-radius:20px;background:#ffe6d6;color:#c2410c}
+.ed{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-top:1px dashed #f3b3a3;background:#fffaf7}
+.ed .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--sub)}
+.ed .gb{display:flex;gap:4px;flex-wrap:wrap}
+.ed .gb button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 8px;font-size:11.5px;font-weight:800;color:var(--sub);min-height:32px}
+.ed .gb button.a{background:#dbe9fb;border-color:#9cc0ee;color:var(--acc)}.ed .gb button.b{background:#fde4dc;border-color:#f3b3a3;color:#c2410c}
+.ed .fld{min-height:34px;font-size:13px;padding:5px 8px}
+.btn{border:0;border-radius:10px;padding:7px 14px;font-size:13px;font-weight:900;color:#fff;background:var(--acc);min-height:34px}
+.btn.ghost{background:#fff;color:var(--sub);border:1px solid var(--line)}
+.editbtn{border:1px solid #f3b3a3;background:#fff;color:var(--warn);border-radius:12px;padding:3px 9px;font-size:11.5px;font-weight:800;margin-left:auto}
+
+.note{font-size:13px;color:var(--sub);background:var(--card2);border-radius:12px;padding:10px 12px;margin-top:10px;line-height:1.6}
+.foot{text-align:center;font-size:12px;color:var(--sub);margin-top:28px;line-height:1.9}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14223f;color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:9;max-width:calc(100% - 32px)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">ROCK CLAN · 2 vs 2</div>
+    <h1>Rock 생컨 리그</h1>
+    <div class="tag">생산 + 컨트롤 · 2인 1팀 8강 토너먼트</div>
+    <div class="chips"><span>🏆 총상금 98,000원</span><span>💝 Pang님 후원 50,000원</span><span>8팀 · 16명</span><span>종족 자유</span></div>
+  </header>
+
+  <h2 class="sec">💰 상금 <small>참가비 + 후원금 전액 상금으로</small></h2>
+  <div class="prize">
+    <div class="card pool">
+      <div class="total">98,000원<small>총상금</small></div>
+      <div class="calc">참가비 <b>3,000원 × 16명 = 48,000원</b> + 후원 <b>50,000원</b></div>
+      <div class="sponsor"><span class="ic">💝</span><div><b>후원: Pang님 50,000원</b><p>팡님 덕분에 상금이 두 배가 됐어요. 감사합니다! 🙏</p></div></div>
+    </div>
+    <div class="card ranks">
+      <div class="rk r1"><span class="m">🥇</span><div class="t">우승 팀<small>1인 35,000원</small></div><span class="v">70,000원</span></div>
+      <div class="rk"><span class="m">🥈</span><div class="t">준우승 팀<small>1인 10,000원</small></div><span class="v">20,000원</span></div>
+      <div class="rk"><span class="m">🥉</span><div class="t">3위 팀<small>1인 4,000원 (참가비 회수 + 1,000원)</small></div><span class="v">8,000원</span></div>
+    </div>
+  </div>
+
+  <h2 class="sec">🗓 대진표 <small id="asof"></small></h2>
+  <div class="card" style="padding:12px 12px 14px">
+    <div class="adminbar"><span>내 아이디</span><select class="fld" id="me"></select><span id="admTag"></span></div>
+    <div class="bracket" id="bracket" style="margin-top:12px"></div>
+  </div>
+  <div class="note">일정은 운영진이 정해지는 대로 적어 둬요. 경기 카드의 1~5 칸은 경기별 승리 팀(파랑 = 위 팀, 주황 = 아래 팀)이에요.</div>
+
+  <h2 class="sec">📜 규칙</h2>
+  <div class="rules">
+    <div class="card">
+      <h3>경기 순서</h3>
+      <div class="gseq" id="gseq"></div>
+      <div class="note">8강·4강은 <b>3판 2선승</b>(1~3경기), 결승·3/4위전은 <b>5판 3선승</b>(1~5경기)</div>
+    </div>
+    <div class="card">
+      <h3>팀 구성</h3>
+      <ul class="rl">
+        <li><b>은장 픽 선정</b>: 프렌드 · 미스티 · 미니 룰렛 (로키는 4순위 고정)<div class="caps ag"><span>Friend</span><span>MiSTY</span><span>Miny</span><span>Rocky (4순위)</span></div></li>
+        <li><b>금장 픽 선정</b>: 비니 · 낭만 · 머머리 · 아주르 룰렛<div class="caps au"><span>Veeny</span><span>Nangman</span><span>meomeory</span><span>Azure</span></div></li>
+        <li><b>종족은 매 경기 바꿔도 돼요</b> (자유)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">👥 참가 팀</h2>
+  <div class="teams" id="teams"></div>
+
+  <div class="foot">레이팅(ELO)에는 반영되지 않는 클랜 이벤트예요.<br>
+    <a href="https://rocky-tech39.github.io/rockclan-v2/#/events">클랜 이벤트 모음</a> · <a href="https://rocky-tech39.github.io/rockclan-v2/">RockClan Records v2</a> · <a href="rival.html">라이벌 끝장전</a></div>
+</div>
+
+<script>
+const DB = { url: 'https://myfemuhinzubepeppgzy.supabase.co/rest/v1/senkeon_matches', key: 'sb_publishable_PrVb9nt47-HwK6Oz41qHUA_wWRQrOHi' };
+const ADMINS = ['Rocky', 'MiSTY', 'Strive', 'Pang', 'Friend', 'Veeny', 'IN'];
+const V2 = 'https://rocky-tech39.github.io/rockclan-v2/#/player?id=';
+// 선수: [아이디, 한글 이름, 종족, 티어]
+const PLAYERS = {
+  Veeny: ['비니', 'T', 'Gold'], IN: ['인', 'T', 'Diamond'], Nangman: ['낭만', 'T', 'Gold'], Zeze: ['제제', 'P', 'Diamond'],
+  meomeory: ['머머리', 'P', 'Gold'], Rupark: ['루빡', 'Z', 'Diamond'], Friend: ['프렌드', 'P', 'Silver'], Strive: ['스트', 'P', 'Legend'],
+  Rocky: ['로키', 'T', 'Silver'], Pang: ['팡', 'T', 'Diamond'], Miny: ['미니', 'P', 'Silver'], Gdragon: ['조이', 'P', 'Diamond'],
+  Azure: ['아주르', 'T', 'Gold'], dong9: ['동구', 'T', 'Diamond'], MiSTY: ['미스티', 'P', 'Silver'], Cascas: ['카스', 'Z', 'Legend']
+};
+const TIER_COLOR = { Bronze: '#A8642E', Silver: '#7b8799', Gold: '#c99700', Diamond: '#0B8FA8', Legend: '#D9480F' };
+const TEAMS = [['Veeny', 'IN'], ['Nangman', 'Zeze'], ['meomeory', 'Rupark'], ['Friend', 'Strive'], ['Rocky', 'Pang'], ['Miny', 'Gdragon'], ['Azure', 'dong9'], ['MiSTY', 'Cascas']];
+const GAMES = [['1경기', '고티어 생산', 'hi'], ['2경기', '저티어 생산', 'lo'], ['3경기', '고티어 생산', 'hi'], ['4경기', '저티어 생산', 'lo'], ['5경기', '고티어 생산', 'hi']];
+// 대진: 8강 QF1~4, 4강 SF1(QF1·QF2 승자) SF2(QF3·QF4 승자), 결승 F, 3·4위전 B3
+const MATCHES = [
+  { id: 'QF1', round: '8강', bo: 3, a: () => 0, b: () => 1 }, { id: 'QF2', round: '8강', bo: 3, a: () => 2, b: () => 3 },
+  { id: 'QF3', round: '8강', bo: 3, a: () => 4, b: () => 5 }, { id: 'QF4', round: '8강', bo: 3, a: () => 6, b: () => 7 },
+  { id: 'SF1', round: '4강', bo: 3, a: () => win('QF1'), b: () => win('QF2'), from: ['8강 1경기 승자', '8강 2경기 승자'] },
+  { id: 'SF2', round: '4강', bo: 3, a: () => win('QF3'), b: () => win('QF4'), from: ['8강 3경기 승자', '8강 4경기 승자'] },
+  { id: 'F', round: '결승', bo: 5, a: () => win('SF1'), b: () => win('SF2'), from: ['4강 1경기 승자', '4강 2경기 승자'] },
+  { id: 'B3', round: '3·4위전', bo: 5, a: () => lose('SF1'), b: () => lose('SF2'), from: ['4강 1경기 패자', '4강 2경기 패자'] }
+];
+const M = new Map(MATCHES.map(m => [m.id, m]));
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } } };
+let rows = new Map(), me = ls.get('senkeon.me', '') || ls.get('rival.me', ''), editing = new Set(), loadErr = false;
+const isAdmin = () => ADMINS.includes(me);
+
+const res = id => { const g = (rows.get(id) || {}).games || ''; const a = [...g].filter(x => x === '1').length, b = g.length - a; return { g, a, b }; };
+function win(id) { const m = M.get(id), ta = m.a(), tb = m.b(), r = res(id), need = Math.ceil(m.bo / 2); if (ta == null || tb == null) return null; return r.a >= need ? ta : r.b >= need ? tb : null; }
+function lose(id) { const w = win(id), m = M.get(id); return w == null ? null : (w === m.a() ? m.b() : m.a()); }
+const teamName = t => TEAMS[t].map(p => PLAYERS[p][0]).join(' · ');
+const teamIds = t => TEAMS[t].join(' · ');
+const DOW = ['일', '월', '화', '수', '목', '금', '토'];
+function fmtSched(s) {
+  if (!s) return '일정 미정';
+  const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?$/.exec(s);
+  if (!m) return s;
+  const d = new Date(+m[1], +m[2] - 1, +m[3]);
+  return `${+m[2]}.${+m[3]}(${DOW[d.getDay()]})${m[4] ? ` ${m[4]}:${m[5]}` : ''}`;
+}
+
+async function load() {
+  try {
+    const r = await fetch(`${DB.url}?select=*`, { headers: { apikey: DB.key }, cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    rows = new Map((await r.json()).map(x => [x.id, x])); loadErr = false;
+  } catch (e) { loadErr = true; }
+}
+async function save(id, patch) {
+  const r = await fetch(`${DB.url}?id=eq.${id}`, { method: 'PATCH', headers: { apikey: DB.key, 'Content-Type': 'application/json', Prefer: 'return=representation' }, body: JSON.stringify({ ...patch, updated_by: me, updated_at: new Date().toISOString() }) });
+  if (!r.ok) throw new Error('저장 실패 (' + r.status + ')');
+  const [x] = await r.json(); if (x) rows.set(id, x);
+}
+
+function teamRow(t, sc, state, fromLabel) {
+  if (t == null) return `<div class="tm tbd"><div><div class="nm">${esc(fromLabel || '미정')}</div></div><span class="sc">-</span></div>`;
+  return `<div class="tm ${state}"><div style="min-width:0"><div class="nm">${esc(teamName(t))}</div><div class="ids">${esc(teamIds(t))}</div></div><span class="sc">${sc}</span></div>`;
+}
+function matchCard(m) {
+  const ta = m.a(), tb = m.b(), r = res(m.id), w = win(m.id), row = rows.get(m.id) || {};
+  const state = w != null ? 'done' : r.g.length ? 'live' : '';
+  const stTxt = w != null ? '종료' : r.g.length ? '진행 중' : (ta == null || tb == null) ? '대기' : '예정';
+  const no = m.id.startsWith('QF') ? ` ${m.id.slice(2)}경기` : m.id.startsWith('SF') ? ` ${m.id.slice(2)}경기` : '';
+  const ready = ta != null && tb != null;
+  const glist = GAMES.slice(0, m.bo).map(([n, k], i) => { const x = r.g[i]; return `<span class="${x === '1' ? 'a' : x === '2' ? 'b' : ''}" title="${esc(k)}">${i + 1} ${esc(k.replace(' 생산', ''))}</span>`; }).join('');
+  let html = `<div class="mc ${state}"><div class="mh"><span>${esc(m.round)}${no} · ${m.bo}판 ${Math.ceil(m.bo / 2)}선승</span><span>🕘 ${esc(fmtSched(row.sched))}</span><span class="st ${state}">${stTxt}</span></div>
+    ${teamRow(ta, ready ? r.a : '-', w == null ? '' : w === ta ? 'w' : 'l', m.from && m.from[0])}
+    ${teamRow(tb, ready ? r.b : '-', w == null ? '' : w === tb ? 'w' : 'l', m.from && m.from[1])}
+    <div class="gl">${glist}</div>`;
+  const foot = [];
+  if (row.link) foot.push(`<a href="${esc(row.link)}" target="_blank" rel="noopener">▶ 다시보기</a>`);
+  if (row.updated_by && (row.games || row.sched || row.link)) foot.push(`<span style="color:var(--mute)">입력 ${esc(row.updated_by)}</span>`);
+  if (isAdmin()) foot.push(`<button class="editbtn" data-edit="${m.id}">${editing.has(m.id) ? '닫기' : '✏️ 수정'}</button>`);
+  if (foot.length) html += `<div class="mf">${foot.join('')}</div>`;
+  if (isAdmin() && editing.has(m.id)) {
+    const nm = t => t == null ? '?' : TEAMS[t].map(p => PLAYERS[p][0]).join('·');
+    html += `<div class="ed" data-ed="${m.id}">
+      <div class="row">일정 <input type="datetime-local" class="fld" data-f="sched" value="${esc(/T/.test(row.sched || '') ? row.sched : row.sched ? row.sched + 'T21:00' : '')}"><button class="btn ghost" data-clr="sched">미정으로</button></div>
+      <div class="row" style="align-items:flex-start">경기별 승리 <div style="display:flex;flex-direction:column;gap:4px">${GAMES.slice(0, m.bo).map(([n, k], i) => `<div class="gb" data-gi="${i}"><span style="min-width:110px;font-weight:800">${n} ${k}</span><button data-w="1" class="${r.g[i] === '1' ? 'a' : ''}" ${ready ? '' : 'disabled'}>${esc(nm(ta))}</button><button data-w="2" class="${r.g[i] === '2' ? 'b' : ''}" ${ready ? '' : 'disabled'}>${esc(nm(tb))}</button><button data-w="0">—</button></div>`).join('')}</div></div>
+      <div class="row">다시보기 링크 <input class="fld" data-f="link" style="flex:1;min-width:180px" placeholder="https://..." value="${esc(row.link || '')}"></div>
+      <div class="row"><button class="btn" data-save="${m.id}">저장</button><span>경기 순서대로 눌러 주세요. 승부가 나면 다음 라운드에 자동으로 올라가요.</span></div>
+    </div>`;
+  }
+  return html + '</div>';
+}
+
+function render() {
+  const cols = [['8강', '3판 2선승', ['QF1', 'QF2', 'QF3', 'QF4']], ['4강', '3판 2선승', ['SF1', 'SF2']], ['결승 · 3/4위전', '5판 3선승', ['F', 'B3']]];
+  const champ = win('F');
+  document.getElementById('bracket').innerHTML = cols.map(([h, s, ids], ci) => `<div class="col"><div class="colh">${h}<small>${s}</small></div><div class="cb">${ci === 2 && champ != null ? `<div class="champ"><div class="c1">CHAMPION</div><div class="c2">🏆 ${esc(teamName(champ))}</div><div class="c3">${esc(teamIds(champ))} · 상금 70,000원</div></div>` : ''}${ids.map(id => matchCard(M.get(id))).join('')}</div></div>`).join('');
+  const last = [...rows.values()].map(x => x.updated_at).filter(Boolean).sort().pop();
+  document.getElementById('asof').textContent = loadErr ? '결과를 불러오지 못했어요 — 새로고침해 주세요' : last && [...rows.values()].some(x => x.games || x.sched) ? `마지막 업데이트 ${new Date(last).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}` : '30초마다 자동 갱신';
+  document.getElementById('admTag').innerHTML = isAdmin() ? '<span class="pill">운영진 — 경기 카드의 ✏️ 수정으로 일정·결과 입력</span>' : '<span style="font-size:12px">운영진은 아이디를 고르면 일정·결과를 입력할 수 있어요</span>';
+  bind();
+}
+
+function bind() {
+  document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => { const id = b.dataset.edit; editing.has(id) ? editing.delete(id) : editing.add(id); render(); });
+  document.querySelectorAll('.ed').forEach(ed => {
+    const id = ed.dataset.ed, m = M.get(id);
+    let g = [...res(id).g];
+    ed.querySelectorAll('.gb').forEach(row => row.querySelectorAll('[data-w]').forEach(b => b.onclick = () => {
+      const i = +row.dataset.gi, w = b.dataset.w;
+      if (w === '0') g = g.slice(0, i); else { if (i > g.length) return toast(`${g.length + 1}경기부터 입력해 주세요`); g[i] = w; }
+      // 승부가 난 뒤 경기는 지움
+      const need = Math.ceil(m.bo / 2); let a = 0, c = 0, cut = g.length;
+      for (let k = 0; k < g.length; k++) { g[k] === '1' ? a++ : c++; if (a >= need || c >= need) { cut = k + 1; break; } }
+      g = g.slice(0, cut);
+      ed.querySelectorAll('.gb').forEach(r2 => { const k = +r2.dataset.gi; r2.querySelectorAll('[data-w]').forEach(x => x.className = g[k] === x.dataset.w ? (x.dataset.w === '1' ? 'a' : 'b') : ''); });
+    }));
+    ed.querySelector('[data-clr]').onclick = () => { ed.querySelector('[data-f="sched"]').value = ''; };
+    ed.querySelector('[data-save]').onclick = async () => {
+      const link = ed.querySelector('[data-f="link"]').value.trim();
+      if (link && !/^https?:\/\//.test(link)) return toast('링크는 http로 시작해야 해요');
+      // 다음 라운드가 이미 진행됐는데 승자가 바뀌면 경고
+      const before = win(id);
+      try {
+        await save(id, { games: g.join(''), sched: ed.querySelector('[data-f="sched"]').value || '', link });
+        const after = win(id);
+        if (before != null && after !== before) toast('승자가 바뀌었어요 — 다음 라운드 결과도 확인해 주세요'); else toast('저장했어요');
+        editing.delete(id); render();
+      } catch (e) { toast(e.message); }
+    };
+  });
+}
+
+let toastT;
+function toast(msg) { let t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); } t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
+
+function staticParts() {
+  document.getElementById('gseq').innerHTML = GAMES.map(([n, k, c], i) => `<div><span class="n">${n}</span><span>${k}</span><span class="k ${c}">${c === 'hi' ? '고티어' : '저티어'}</span></div>`).join('');
+  document.getElementById('teams').innerHTML = TEAMS.map((t, i) => `<div class="team"><div class="tn">${esc(teamName(i))}</div><div class="pl">${t.map(p => { const [ko, r, tier] = PLAYERS[p]; return `<a href="${V2}${encodeURIComponent(p)}" target="_blank" rel="noopener">${r ? `<span class="race ${r}">${r}</span>` : '<span class="race R">?</span>'}${esc(p)} <span style="color:var(--mute);font-weight:500">${esc(ko)}</span>${tier ? `<span class="tier" style="background:${TIER_COLOR[tier]}">${tier}</span>` : ''}</a>`; }).join('')}</div></div>`).join('');
+  const sel = document.getElementById('me'), ids = Object.keys(PLAYERS).concat(ADMINS).filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => a.localeCompare(b));
+  sel.innerHTML = `<option value="">선택 안 함</option>` + ids.map(id => `<option ${id === me ? 'selected' : ''}>${esc(id)}</option>`).join('');
+  sel.onchange = () => { me = sel.value; ls.set('senkeon.me', me); editing.clear(); render(); };
+}
+
+(async () => {
+  staticParts(); render();
+  await load(); render();
+  setInterval(async () => { if (document.hidden || editing.size) return; await load(); render(); }, 30000);
+})();
+</script>
+</body>
+</html>
